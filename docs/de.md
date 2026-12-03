@@ -1,6 +1,6 @@
 # Ebeco
 
-Ebeco-Integration für Gladys Assistant.
+Ebeco-Fußbodenheizung: Temperatur, Sollwert und Betriebsmodus. Die Integration nutzt die Ebeco-Cloud (Ebeco Connect), wie die App Ebeco Connect: Es gibt keinen lokalen Modus.
 
 ## Installation
 
@@ -10,12 +10,12 @@ Ebeco-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffnen Sie den Tab **Konfiguration**, geben Sie **E-Mail** und **Passwort** Ihres Ebeco-Connect-Kontos ein (wie in der Ebeco-Connect-App) und speichern Sie. Die Schaltfläche **Ebeco-Connect-Anmeldung testen** prüft die Angaben. Wählen Sie die **Sollwert-Art**: _Temperatur_ (5-35 °C) oder _Leistung_ (0-100 %, in 5er-Schritten), wenn Ihr EB-Therm 500 als Leistungsregler läuft. Das Aktualisierungsintervall beträgt mindestens eine Minute, die Ebeco-Cloud begrenzt Anfragen.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Öffnen Sie den Tab **Entdeckung**: Jedes Thermostat des Kontos erscheint als Gerät, mit Heizschalter, Sollwert, Programm (manuell, Wochenprogramm, Timer), Boden- und Raumtemperatur, Relais, Leistung und heutigem Energieverbrauch. Die Programme selbst werden in der Ebeco-Connect-App oder am Thermostat bearbeitet.
 
-## Hilfe
+## Szenen und Dashboards
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-ebeco/issues).
+**Auslöser**: _Heizung gestartet oder gestoppt_ und _Programm geändert_, pro Thermostat filterbar. **Aktionen**: Sollwert einstellen, Heizung ein- oder ausschalten, Programm wählen, Thermostate aktualisieren. **Widget**: _Ebeco-Thermostate_ zeigt Raumtemperatur, Heizstatus, Programm und Sollwert jedes Thermostats mit einer Schaltfläche zum Aktualisieren.

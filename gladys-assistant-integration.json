@@ -4,176 +4,591 @@
   "name": "Ebeco",
   "description": {
     "en": "Ebeco underfloor heating thermostats: temperature, setpoint, mode",
-    "fr": "Intégration Ebeco pour Gladys Assistant.",
-    "de": "Ebeco-Integration für Gladys Assistant.",
-    "es": "Integración de Ebeco para Gladys Assistant."
+    "fr": "Thermostats de plancher chauffant Ebeco : température, consigne, mode",
+    "de": "Ebeco-Fußbodenheizung: Temperatur, Sollwert und Betriebsmodus steuern",
+    "es": "Termostatos de suelo radiante Ebeco: temperatura, consigna y modo"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-ebeco:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ebeco/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Use the e-mail and password of your Ebeco Connect account (the one of the Ebeco Connect app). The thermostats are reached through the Ebeco cloud, then appear in the Discovery tab.",
+        "fr": "Utilisez l'e-mail et le mot de passe de votre compte Ebeco Connect (celui de l'application Ebeco Connect). Les thermostats sont joints via le cloud Ebeco, puis apparaissent dans l'onglet Découverte.",
+        "de": "Verwenden Sie E-Mail und Passwort Ihres Ebeco-Connect-Kontos (wie in der Ebeco-Connect-App). Die Thermostate werden über die Ebeco-Cloud erreicht und erscheinen dann im Tab Entdeckung.",
+        "es": "Use el correo y la contraseña de su cuenta Ebeco Connect (la de la aplicación Ebeco Connect). Los termostatos se alcanzan a través de la nube de Ebeco y aparecen en la pestaña Descubrimiento."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.ebeco.com/",
+          "label": {
+            "en": "Ebeco website",
+            "fr": "Site Ebeco",
+            "de": "Ebeco-Website",
+            "es": "Sitio de Ebeco"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "email",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
+      "description": {
+        "en": "E-mail of the Ebeco Connect account.",
+        "fr": "E-mail du compte Ebeco Connect.",
+        "de": "E-Mail des Ebeco-Connect-Kontos.",
+        "es": "Correo de la cuenta Ebeco Connect."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "password",
+      "type": "secret",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "description": {
+        "en": "Password of the Ebeco Connect account.",
+        "fr": "Mot de passe du compte Ebeco Connect.",
+        "de": "Passwort des Ebeco-Connect-Kontos.",
+        "es": "Contraseña de la cuenta Ebeco Connect."
+      }
     },
     {
-      "key": "unit",
+      "key": "power_control",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
+      "default": "thermostat",
+      "label": {
+        "en": "Setpoint type",
+        "fr": "Type de consigne",
+        "de": "Sollwert-Art",
+        "es": "Tipo de consigna"
+      },
+      "description": {
+        "en": "Choose \"Power\" if the EB-Therm 500 runs as a power regulator: the setpoint is then a percentage.",
+        "fr": "Choisissez « Puissance » si l’EB-Therm 500 fonctionne en régulateur de puissance : la consigne est alors un pourcentage.",
+        "de": "Wählen Sie „Leistung“, wenn der EB-Therm 500 als Leistungsregler läuft: Der Sollwert ist dann ein Prozentwert.",
+        "es": "Elija «Potencia» si el EB-Therm 500 funciona como regulador de potencia: la consigna es entonces un porcentaje."
+      },
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "thermostat",
+          "label": {
+            "en": "Temperature (5-35 °C)",
+            "fr": "Température (5-35 °C)",
+            "de": "Temperatur (5-35 °C)",
+            "es": "Temperatura (5-35 °C)"
+          }
+        },
+        {
+          "value": "power",
+          "label": {
+            "en": "Power (0-100 %)",
+            "fr": "Puissance (0-100 %)",
+            "de": "Leistung (0-100 %)",
+            "es": "Potencia (0-100 %)"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
       "required": false,
       "default": 300,
       "min": 60,
-      "max": 3600
+      "max": 3600,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the thermostats are read, in seconds (one minute minimum: the Ebeco cloud limits requests).",
+        "fr": "Fréquence de lecture des thermostats, en secondes (une minute minimum : le cloud Ebeco limite les requêtes).",
+        "de": "Wie oft die Thermostate gelesen werden, in Sekunden (mindestens eine Minute: Die Ebeco-Cloud begrenzt Anfragen).",
+        "es": "Frecuencia de lectura de los termostatos, en segundos (mínimo un minuto: la nube de Ebeco limita las peticiones)."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Ebeco Connect login",
+        "fr": "Tester la connexion à Ebeco Connect",
+        "de": "Ebeco-Connect-Anmeldung testen",
+        "es": "Probar el inicio de sesión en Ebeco Connect"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "heating_changed",
+      "label": {
+        "en": "Heating started or stopped",
+        "fr": "Chauffe démarrée ou arrêtée",
+        "de": "Heizung gestartet oder gestoppt",
+        "es": "Calefacción iniciada o detenida"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The heating relay of a thermostat switched on or off.",
+        "fr": "Le relais de chauffe d’un thermostat s’est enclenché ou coupé.",
+        "de": "Das Heizrelais eines Thermostats wurde ein- oder ausgeschaltet.",
+        "es": "El relé de calefacción de un termostato se activó o se desactivó."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "required": false,
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "heating",
+          "type": "select",
+          "label": {
+            "en": "Heating",
+            "fr": "Chauffe",
+            "de": "Heizung",
+            "es": "Calefacción"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "Started",
+                "fr": "Démarrée",
+                "de": "Gestartet",
+                "es": "Iniciada"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Stopped",
+                "fr": "Arrêtée",
+                "de": "Gestoppt",
+                "es": "Detenida"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "device_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Thermostat name",
+            "fr": "Nom du thermostat",
+            "de": "Name des Thermostats",
+            "es": "Nombre del termostato"
+          }
+        },
+        {
+          "key": "heating",
+          "type": "string",
+          "label": {
+            "en": "Heating (on/off)",
+            "fr": "Chauffe (on/off)",
+            "de": "Heizung (on/off)",
+            "es": "Calefacción (on/off)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "program_changed",
+      "label": {
+        "en": "Program changed",
+        "fr": "Programme modifié",
+        "de": "Programm geändert",
+        "es": "Programa cambiado"
+      },
+      "description": {
+        "en": "A thermostat switched to another program (manual, week, timer).",
+        "fr": "Un thermostat est passé à un autre programme (manuel, semaine, minuterie).",
+        "de": "Ein Thermostat wechselte das Programm (manuell, Woche, Timer).",
+        "es": "Un termostato cambió de programa (manual, semana, temporizador)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
+        },
+        {
+          "key": "program",
+          "type": "select",
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "en": "Manual",
+                "fr": "Manuel",
+                "de": "Manuell",
+                "es": "Manual"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "en": "Week program",
+                "fr": "Programme semaine",
+                "de": "Wochenprogramm",
+                "es": "Programa semanal"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "Timer",
+                "fr": "Minuterie",
+                "de": "Timer",
+                "es": "Temporizador"
+              }
+            }
+          ],
+          "label": {
+            "en": "New program",
+            "fr": "Nouveau programme",
+            "de": "Neues Programm",
+            "es": "Nuevo programa"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Thermostat name",
+            "fr": "Nom du thermostat",
+            "de": "Name des Thermostats",
+            "es": "Nombre del termostato"
+          }
+        },
+        {
+          "key": "program",
+          "type": "string",
+          "label": {
+            "en": "Program (0 manual, 1 week, 2 timer)",
+            "fr": "Programme (0 manuel, 1 semaine, 2 minuterie)",
+            "de": "Programm (0 manuell, 1 Woche, 2 Timer)",
+            "es": "Programa (0 manual, 1 semana, 2 temporizador)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_target_temperature",
+      "label": {
+        "en": "Set the setpoint",
+        "fr": "Régler la consigne",
+        "de": "Sollwert einstellen",
+        "es": "Ajustar la consigna"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Set the setpoint of a thermostat (°C, or % in power mode) and switch the heating on.",
+        "fr": "Règle la consigne d’un thermostat (°C, ou % en mode puissance) et allume le chauffage.",
+        "de": "Stellt den Sollwert eines Thermostats ein (°C oder % im Leistungsmodus) und schaltet die Heizung ein.",
+        "es": "Ajusta la consigna de un termostato (°C, o % en modo potencia) y enciende la calefacción."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "max": 100,
+          "label": {
+            "en": "Setpoint",
+            "fr": "Consigne",
+            "de": "Sollwert",
+            "es": "Consigna"
+          },
+          "placeholder": {
+            "en": "e.g. 22",
+            "fr": "ex. 22",
+            "de": "z. B. 22",
+            "es": "p. ej. 22"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "target",
+          "type": "number",
+          "label": {
+            "en": "Setpoint applied",
+            "fr": "Consigne appliquée",
+            "de": "Angewandter Sollwert",
+            "es": "Consigna aplicada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_heating",
+      "label": {
+        "en": "Switch the heating on or off",
+        "fr": "Allumer ou éteindre le chauffage",
+        "de": "Heizung ein- oder ausschalten",
+        "es": "Encender o apagar la calefacción"
+      },
+      "description": {
+        "en": "Turn a thermostat on or off.",
+        "fr": "Allume ou éteint un thermostat.",
+        "de": "Schaltet ein Thermostat ein oder aus.",
+        "es": "Enciende o apaga un termostato."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "required": true,
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "heating",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Heating on",
+            "fr": "Chauffage allumé",
+            "de": "Heizung ein",
+            "es": "Calefacción encendida"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_program",
+      "label": {
+        "en": "Choose the program",
+        "fr": "Choisir le programme",
+        "de": "Programm wählen",
+        "es": "Elegir el programa"
+      },
+      "description": {
+        "en": "Switch a thermostat to the manual, week or timer program.",
+        "fr": "Passe un thermostat en programme manuel, semaine ou minuterie.",
+        "de": "Schaltet ein Thermostat auf das Programm manuell, Woche oder Timer.",
+        "es": "Cambia un termostato al programa manual, semanal o temporizador."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
+        },
+        {
+          "key": "program",
+          "type": "select",
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "en": "Manual",
+                "fr": "Manuel",
+                "de": "Manuell",
+                "es": "Manual"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "en": "Week program",
+                "fr": "Programme semaine",
+                "de": "Wochenprogramm",
+                "es": "Programa semanal"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "Timer",
+                "fr": "Minuterie",
+                "de": "Timer",
+                "es": "Temporizador"
+              }
+            }
+          ],
+          "required": true,
+          "label": {
+            "en": "Program",
+            "fr": "Programme",
+            "de": "Programm",
+            "es": "Programa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "program",
+          "type": "string",
+          "label": {
+            "en": "Program applied",
+            "fr": "Programme appliqué",
+            "de": "Angewandtes Programm",
+            "es": "Programa aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_now",
+      "label": {
+        "en": "Refresh the thermostats",
+        "fr": "Rafraîchir les thermostats",
+        "de": "Thermostate aktualisieren",
+        "es": "Actualizar los termostatos"
+      },
+      "description": {
+        "en": "Read all the thermostats from the Ebeco cloud now.",
+        "fr": "Lit tous les thermostats depuis le cloud Ebeco maintenant.",
+        "de": "Liest jetzt alle Thermostate aus der Ebeco-Cloud.",
+        "es": "Lee ahora todos los termostatos desde la nube de Ebeco."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "thermostats",
+          "type": "number",
+          "label": {
+            "en": "Thermostats read",
+            "fr": "Thermostats lus",
+            "de": "Gelesene Thermostate",
+            "es": "Termostatos leídos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "thermostats",
+      "label": {
+        "en": "Ebeco thermostats",
+        "fr": "Thermostats Ebeco",
+        "de": "Ebeco-Thermostate",
+        "es": "Termostatos Ebeco"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Room temperature, heating state, program and setpoint of each thermostat.",
+        "fr": "Température, état de chauffe, programme et consigne de chaque thermostat.",
+        "de": "Raumtemperatur, Heizstatus, Programm und Sollwert jedes Thermostats.",
+        "es": "Temperatura, estado de calefacción, programa y consigna de cada termostato."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 30
     }
   ]
 }
