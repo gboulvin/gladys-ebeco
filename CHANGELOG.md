@@ -13,5 +13,14 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Ebeco integration, created from the Gladys JavaScript template.
+- Ebeco Connect cloud client (login, thermostats, commands) and one Gladys device per thermostat: heating switch, setpoint (temperature or power percentage), program, floor and room temperatures, relay, power and energy used today.
+- Scene triggers `heating_changed` and `program_changed`, scene actions `set_target_temperature`, `set_heating`, `set_program` and `refresh_now`, and the `thermostats` dashboard widget.
+- Configuration: account e-mail and password, setpoint type, refresh interval, and a login test button.
+- Manifest texts and documentation in English, French, German and Spanish.
+
+### Removed
+
+- The template demo devices (weather station, plug, light, switch, motion sensor, camera), the Open-Meteo example and their tests.
+- The local transport and the `GLADYS_PREFER_LOCAL` setting: the thermostats are only reachable through the cloud.
 
 [Unreleased]: https://github.com/gboulvin/gladys-ebeco/commits/main

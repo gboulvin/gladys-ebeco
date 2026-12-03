@@ -1,6 +1,6 @@
 # Ebeco
 
-Ebeco underfloor heating thermostats: temperature, setpoint, mode
+Ebeco underfloor heating thermostats: temperature, setpoint, mode. The integration uses the Ebeco cloud (Ebeco Connect), like the Ebeco Connect app: there is no local mode.
 
 ## Installation
 
@@ -10,12 +10,12 @@ Ebeco underfloor heating thermostats: temperature, setpoint, mode
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and enter the **e-mail** and **password** of your Ebeco Connect account (the one of the Ebeco Connect app), then save. The **Test the Ebeco Connect login** button checks them. Choose the **setpoint type**: _Temperature_ (5-35 °C), or _Power_ (0-100 %, in steps of 5) if your EB-Therm 500 runs as a power regulator. The refresh interval is one minute at least, the Ebeco cloud limits the requests.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Open the **Discovery** tab: each thermostat of the account appears as a device, with the heating switch, the setpoint, the program (manual, week program, timer), the floor and room temperatures, the relay, the power and the energy used today. Programs themselves are edited in the Ebeco Connect app or on the thermostat.
 
-## Help
+## Scenes and dashboards
 
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-ebeco/issues).
+**Triggers**: _Heating started or stopped_ and _Program changed_, filtered by thermostat. **Actions**: set the setpoint, switch the heating on or off, choose the program, refresh the thermostats. **Widget**: _Ebeco thermostats_ shows the room temperature, the heating state, the program and the setpoint of each thermostat, with a refresh button.
