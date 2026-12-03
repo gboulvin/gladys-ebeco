@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - First version of the Ebeco integration, created from the Gladys JavaScript template.
@@ -23,4 +25,5 @@ the notes of the version's GitHub Release.
 - The template demo devices (weather station, plug, light, switch, motion sensor, camera), the Open-Meteo example and their tests.
 - The local transport and the `GLADYS_PREFER_LOCAL` setting: the thermostats are only reachable through the cloud.
 
-[Unreleased]: https://github.com/gboulvin/gladys-ebeco/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-ebeco/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-ebeco/releases/tag/v1.1.0
